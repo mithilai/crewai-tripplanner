@@ -1,7 +1,6 @@
 import os
-os.environ["CREWAI_DISABLE_TELEMETRY"] = "true"
+os.environ["CREWAI_TELEMETRY_DISABLED"] = "true"
 
-# ... rest of imports
 
 from crewai import Crew
 from textwrap import dedent

@@ -61,7 +61,8 @@ class TravelAgents:
             ],
             verbose=True,
             # llm=self.OpenAIGPT4/GroqLLM,
-            llm=self.OllamaLLM
+            llm=self.OllamaLLM,
+            # max_iter=5
         )
 
     def city_selection_expert(self):
@@ -74,7 +75,8 @@ class TravelAgents:
             tools=[SearchTools.search_internet],
             verbose=True,
             # llm=self.OpenAIGPT4/GroqLLM,
-            llm=self.OllamaLLM
+            llm=self.OllamaLLM,
+            # max_iter=5
         )
 
     def local_tour_guide(self):
@@ -87,5 +89,6 @@ class TravelAgents:
             tools=[SearchTools.search_internet],
             verbose=True,
             # llm=self.OpenAIGPT4/GroqLLM,
-            llm=self.OllamaLLM
+            llm=self.OllamaLLM,
+            # max_iter=5
         )
