@@ -1,0 +1,4 @@
+tripcrewenv/
+__pycache__/
+*.pyc
+*.env
