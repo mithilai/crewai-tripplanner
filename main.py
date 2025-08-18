@@ -1,3 +1,8 @@
+import os
+os.environ["CREWAI_DISABLE_TELEMETRY"] = "true"
+
+# ... rest of imports
+
 from crewai import Crew
 from textwrap import dedent
 from agents import TravelAgents

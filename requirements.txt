@@ -6,3 +6,5 @@ langchain-groq == 0.0.1
 langchain 
 unstructured ==0.10.25
 pyowm == 3.3.0
+streamlit
+langchain-community

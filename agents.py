@@ -5,6 +5,7 @@ from langchain_groq import ChatGroq
 from tools.search_tools import SearchTools
 from tools.calculator_tools import CalculatorTools
 import os
+from langchain.llms import Ollama
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -42,6 +43,7 @@ class TravelAgents:
         # self.OpenAIGPT4 = ChatOpenAI(model_name="gpt-4", temperature=0.7)
 
         self.GroqLLM = ChatGroq(api_key=os.getenv("GROQ_API_KEY"), model_name="llama-3.3-70b-versatile", temperature=0.7)
+        self.OllamaLLM = Ollama(model="mistral:7b", temperature=0.7)
 
     def expert_travel_agent(self):
         return Agent(
@@ -58,8 +60,8 @@ class TravelAgents:
                 CalculatorTools.calculate
             ],
             verbose=True,
-            # llm=self.OpenAIGPT4,
-            llm=self.GroqLLM
+            # llm=self.OpenAIGPT4/GroqLLM,
+            llm=self.OllamaLLM
         )
 
     def city_selection_expert(self):
@@ -71,8 +73,8 @@ class TravelAgents:
                 f"""Select the best cities based on weather, season, prices, and traveler interests"""),
             tools=[SearchTools.search_internet],
             verbose=True,
-            # llm=self.OpenAIGPT4,
-            llm=self.GroqLLM
+            # llm=self.OpenAIGPT4/GroqLLM,
+            llm=self.OllamaLLM
         )
 
     def local_tour_guide(self):
@@ -84,6 +86,6 @@ class TravelAgents:
                 f"""Provide the BEST insights about the selected city"""),
             tools=[SearchTools.search_internet],
             verbose=True,
-            # llm=self.OpenAIGPT4,
-            llm=self.GroqLLM
+            # llm=self.OpenAIGPT4/GroqLLM,
+            llm=self.OllamaLLM
         )
