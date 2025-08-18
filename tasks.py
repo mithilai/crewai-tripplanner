@@ -68,6 +68,7 @@ class TravelTasks:
         """
             ),
             agent=agent,
+            expected_output="A complete 7-day itinerary in structured text or bullet points."
         )
 
     def identify_city(self, agent, origin, cities, interests, travel_dates):
@@ -93,6 +94,8 @@ class TravelTasks:
         """
             ),
             agent=agent,
+            expected_output="A final report naming the best city with reasons, weather, flight cost, and attractions."
+            
         )
 
     def gather_city_info(self, agent, city, travel_dates, interests):
@@ -114,4 +117,6 @@ class TravelTasks:
         """
             ),
             agent=agent,
+            expected_output="A detailed city guide covering attractions, events, customs, daily suggestions."
+        
         )
