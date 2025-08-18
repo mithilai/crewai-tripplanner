@@ -9,8 +9,10 @@ class SearchTools():
 
     @tool("Search the internet")
     def search_internet(query):
-        """Useful to search the internet
-        about a a given topic and return relevant results"""
+        """Use this tool by passing only ONE argument: a string query.
+        Format example:
+        - Search the internet("weather in Rome October bike riding")
+        Do NOT pass a second parameter 'context'."""
         top_result_to_return = 4
         url = "https://google.serper.dev/search"
         payload = json.dumps({"q": query})

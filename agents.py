@@ -43,7 +43,7 @@ class TravelAgents:
         # self.OpenAIGPT4 = ChatOpenAI(model_name="gpt-4", temperature=0.7)
 
         self.GroqLLM = ChatGroq(api_key=os.getenv("GROQ_API_KEY"), model_name="llama-3.3-70b-versatile", temperature=0.7)
-        self.OllamaLLM = Ollama(model="mistral:7b", temperature=0.7)
+        self.OllamaLLM = Ollama(model="llama3.2:3b", temperature=0.7)
 
     def expert_travel_agent(self):
         return Agent(
