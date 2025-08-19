@@ -42,8 +42,8 @@ class TravelAgents:
         # self.OpenAIGPT35 = ChatOpenAI(model_name="gpt-3.5-turbo", temperature=0.7)
         # self.OpenAIGPT4 = ChatOpenAI(model_name="gpt-4", temperature=0.7)
 
-        self.GroqLLM = ChatGroq(api_key=os.getenv("GROQ_API_KEY"), model_name="llama-3.3-70b-versatile", temperature=0.7)
-        self.OllamaLLM = Ollama(model="llama3.2:3b", temperature=0.7)
+        # self.GroqLLM = ChatGroq(api_key=os.getenv("GROQ_API_KEY"), model_name="llama-3.3-70b-versatile", temperature=0.7)
+        self.OllamaLLM = Ollama(model="gemma3:1b", temperature=0.7) #its not working as wanted use groq or openai for demo
 
     def expert_travel_agent(self):
         return Agent(
@@ -92,3 +92,4 @@ class TravelAgents:
             llm=self.OllamaLLM,
             # max_iter=5
         )
+
